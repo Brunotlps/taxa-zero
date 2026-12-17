@@ -68,16 +68,16 @@ test('prazo até o fim da semana', () => {
 });
 
 test('CPF: máscara e e-mail interno', () => {
-  assert.equal(mascararCpf('05212451256'), '052.124.512-56');
-  assert.equal(mascararCpf('0521'), '052.1');
-  assert.equal(emailDoCpf('052.124.512-56'), '05212451256@motorista.taxazero.invalid');
+  assert.equal(mascararCpf('11144477735'), '111.444.777-35');
+  assert.equal(mascararCpf('1114'), '111.4');
+  assert.equal(emailDoCpf('111.444.777-35'), '11144477735@motorista.taxazero.invalid');
 });
 
 test('nova senha', () => {
-  assert.equal(validarNovaSenha('123', '123', '05212451256'), 'A senha precisa ter pelo menos 6 caracteres.');
-  assert.equal(validarNovaSenha('05212451256', '05212451256', '05212451256'), 'A senha não pode ser o seu CPF.');
-  assert.equal(validarNovaSenha('abcdef', 'abcdeg', '05212451256'), 'As duas senhas não são iguais.');
-  assert.equal(validarNovaSenha('abcdef', 'abcdef', '05212451256'), null);
+  assert.equal(validarNovaSenha('123', '123', '11144477735'), 'A senha precisa ter pelo menos 6 caracteres.');
+  assert.equal(validarNovaSenha('11144477735', '11144477735', '11144477735'), 'A senha não pode ser o seu CPF.');
+  assert.equal(validarNovaSenha('abcdef', 'abcdeg', '11144477735'), 'As duas senhas não são iguais.');
+  assert.equal(validarNovaSenha('abcdef', 'abcdef', '11144477735'), null);
 });
 
 test('dia e hora da corrida, sem mudar de fuso', () => {
