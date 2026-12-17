@@ -1,8 +1,12 @@
 import type { Metadata, Viewport } from 'next';
-import { Urbanist } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 
-const urbanist = Urbanist({ subsets: ['latin'], weight: ['400', '500', '600', '700'], display: 'swap' });
+const urbanist = localFont({
+  src: './fonts/Urbanist-VariableFont_wght.ttf',
+  weight: '100 900',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
   title: 'Taxa Zero · Showfair',
