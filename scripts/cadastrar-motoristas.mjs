@@ -13,6 +13,7 @@
 //
 // .env: SUPABASE_SERVICE_ROLE_KEY (obrigatória) e SUPABASE_URL (opcional; padrão = dashshowfair-dev).
 
+import { conferirChave } from './conferir-chave.mjs';
 import { readFileSync } from 'node:fs';
 
 const URL_PADRAO = 'https://pfyeahuswicxtouexrvv.supabase.co'; // dashshowfair-dev
@@ -27,6 +28,7 @@ const arquivos = args.filter((a) => !a.startsWith('--'));
 const url = (process.env.SUPABASE_URL || URL_PADRAO).replace(/\/$/, '');
 const chave = process.env.SUPABASE_SERVICE_ROLE_KEY;
 if (!chave) sair('Falta SUPABASE_SERVICE_ROLE_KEY no .env (rode com node --env-file=.env ...).');
+conferirChave(url, chave);
 if (!arquivos.length) sair('Passe pelo menos um CSV.');
 
 // ---------- CSV ----------
