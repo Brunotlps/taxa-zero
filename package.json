@@ -1,0 +1,28 @@
+{
+  "name": "taxa-zero",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "node --test lib/*.test.ts",
+    "cadastrar": "node --env-file=.env scripts/cadastrar-motoristas.mjs",
+    "redefinir-senha": "node --env-file=.env scripts/redefinir-senha.mjs",
+    "criar-teste": "node --env-file=.env scripts/criar-teste.mjs",
+    "criar-admin": "node --env-file=.env scripts/criar-admin.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2",
+    "next": "^15",
+    "react": "^19",
+    "react-dom": "^19"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "^5"
+  }
+}

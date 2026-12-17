@@ -1,0 +1,13 @@
+# segredos e dados pessoais
+.env
+.env*.local
+*.csv
+
+# build e dependências
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+
+# Vercel
+.vercel
