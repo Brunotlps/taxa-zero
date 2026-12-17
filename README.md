@@ -62,6 +62,6 @@ Um projeto, ligado a este repositório:
 | Ambiente Vercel | Branch | `NEXT_PUBLIC_SUPABASE_URL` | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` |
 | --- | --- | --- | --- |
 | Production | `main` | `https://tjxixmarxbjxtkyatgpi.supabase.co` | `sb_publishable_wk-USNDWE-pFPhmEUA-bDw_Q1x5Mkj_` |
-| Preview (DEV) | `develop` | `https://pfyeahuswicxtouexrvv.supabase.co` | `sb_publishable_idAEFS599RtK1of8XbOyrQ_pNOL7JmC` |
+| Preview (DEV) | `dev` | `https://pfyeahuswicxtouexrvv.supabase.co` | `sb_publishable_idAEFS599RtK1of8XbOyrQ_pNOL7JmC` |
 
 A chave `service_role` nunca vai para a Vercel.
