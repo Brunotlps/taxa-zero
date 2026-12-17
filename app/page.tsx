@@ -66,8 +66,9 @@ export default function Pagina() {
 
   return (
     <div className="app">
-      {estado.tela === 'carregando' && <p className="carregando">Carregando…</p>}
-      {estado.tela === 'login' && <Login aviso={estado.aviso} />}
+      {/* A tela de entrada já vem pronta no HTML do servidor: pessoa e robô (Meta) veem o mesmo conteúdo.
+          Enquanto confere se já há sessão, ela fica na tela; quem já entrou vai direto para o painel. */}
+      {(estado.tela === 'carregando' || estado.tela === 'login') && <Login aviso={estado.tela === 'login' ? estado.aviso : undefined} />}
       {estado.tela === 'trocar_senha' && <TrocarSenha cpf={estado.cpf} aoConcluir={recarregar} aoSair={sair} />}
       {estado.tela === 'termo' && <Termo modo="aceitar" regras={estado.dados.regras} aoAceitar={aceitarTermo} aoSair={sair} />}
       {estado.tela === 'painel' && <Painel dados={estado.dados} buscarCorridas={buscarCorridas} aoSair={sair} avisos />}
