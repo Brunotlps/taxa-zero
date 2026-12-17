@@ -4,6 +4,7 @@
 //
 // Uso: node --env-file=.env scripts/criar-admin.mjs <email>
 
+import { conferirChave } from './conferir-chave.mjs';
 import { randomBytes } from 'node:crypto';
 
 const URL_PADRAO = 'https://pfyeahuswicxtouexrvv.supabase.co'; // dashshowfair-dev
@@ -11,6 +12,7 @@ const url = (process.env.SUPABASE_URL || URL_PADRAO).replace(/\/$/, '');
 const chave = process.env.SUPABASE_SERVICE_ROLE_KEY;
 const email = (process.argv[2] || '').trim().toLowerCase();
 if (!chave) { console.error('Falta SUPABASE_SERVICE_ROLE_KEY no .env.'); process.exit(1); }
+conferirChave(url, chave);
 if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { console.error('Passe o e-mail do admin. Ex.: node --env-file=.env scripts/criar-admin.mjs nome@empresa.com'); process.exit(1); }
 
 const h = { apikey: chave, Authorization: `Bearer ${chave}`, 'Content-Type': 'application/json' };

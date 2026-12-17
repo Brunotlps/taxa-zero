@@ -4,10 +4,12 @@
 //
 // Uso: node --env-file=.env scripts/criar-teste.mjs
 
+import { conferirChave } from './conferir-chave.mjs';
 const URL_PADRAO = 'https://pfyeahuswicxtouexrvv.supabase.co'; // dashshowfair-dev
 const url = (process.env.SUPABASE_URL || URL_PADRAO).replace(/\/$/, '');
 const chave = process.env.SUPABASE_SERVICE_ROLE_KEY;
 if (!chave) { console.error('Falta SUPABASE_SERVICE_ROLE_KEY no .env.'); process.exit(1); }
+conferirChave(url, chave);
 
 // "hoje" em 30/12: a semana de 21/12 já fechou (16 corridas, Diamante) e a de 28/12 está em andamento (5 corridas)
 const TESTE = { provider_id: -1, nome: 'Motorista Teste', cpf: '11144477735', hoje: '2026-12-30' };

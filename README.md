@@ -46,7 +46,7 @@ SUPABASE_URL=https://<projeto>.supabase.co   # sem ela, os scripts usam o DEV
 | `npm run criar-admin -- <email>` | Cria um admin do `/admin` (ou gera senha nova). A senha aparece uma vez no terminal. |
 | `npm run criar-teste` | Só no DEV: cria ou reinicia o motorista de teste. |
 
-Para rodar na **produção**, use o mesmo comando com `:prod` (`npm run cadastrar:prod -- ...`, `redefinir-senha:prod`, `criar-admin:prod`). Ele lê o `.env.prod`:
+Para rodar na **produção**, use o mesmo comando com `:prod` (`npm run cadastrar:prod -- ...`, `redefinir-senha:prod`, `criar-admin:prod`, `criar-teste:prod`). Os scripts param se a chave não for do mesmo projeto da URL. Ele lê o `.env.prod`:
 
 ```
 SUPABASE_URL=https://tjxixmarxbjxtkyatgpi.supabase.co
