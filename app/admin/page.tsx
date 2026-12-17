@@ -3,11 +3,10 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import { supabaseAdmin } from '@/lib/supabase';
-import type { Campanha, Corrida } from '@/lib/campanha';
+import type { Corrida, Dados } from '@/lib/campanha';
 import { Painel } from '@/components/Painel';
 
 type Motorista = { provider_id: number; nome: string; tem_login: boolean; trocou_senha: boolean; teste: boolean };
-type Dados = Extract<Campanha, { trocar_senha: false }>;
 
 type Estado =
   | { tela: 'carregando' }
@@ -44,9 +43,9 @@ export default function Admin() {
   }, [sb, carregar]);
 
   return (
-    <main className="pagina pagina-admin">
-      <header className="topo">
-        <div className="marca">
+    <main className="admin">
+      <header className="admin-topo">
+        <div className="admin-marca">
           showfair <span>· Taxa Zero · Admin</span>
         </div>
         {estado.tela === 'admin' && (
@@ -170,6 +169,9 @@ function Simulador({ email, motoristas }: { email: string; motoristas: Motorista
       {escolhido && !escolhido.trocou_senha && (
         <p className="aviso-admin">Este motorista ainda não trocou a senha inicial: ao entrar, ele verá antes a tela &quot;Crie sua senha&quot;.</p>
       )}
+      {escolhido?.trocou_senha && dados && !dados.aceite_em && (
+        <p className="aviso-admin">Este motorista ainda não aceitou o termo: ao entrar, ele verá antes o termo da campanha.</p>
+      )}
       {erro && <p className="erro">{erro}</p>}
       {carregando && <p className="secundario centro">Carregando…</p>}
 
@@ -178,8 +180,10 @@ function Simulador({ email, motoristas }: { email: string; motoristas: Motorista
           <div className="simulacao-rotulo">
             Visão de {escolhido?.nome ?? 'motorista'} {dados.hoje ? `em ${dados.hoje.split('-').reverse().join('/')}` : ''}
           </div>
-          <div className="simulacao-tela">
-            <Painel dados={dados} buscarCorridas={buscarCorridas} />
+          <div className="celular">
+            <div className="app">
+              <Painel key={providerId + (data || '')} dados={dados} buscarCorridas={buscarCorridas} />
+            </div>
           </div>
         </div>
       )}
