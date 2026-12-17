@@ -1,6 +1,6 @@
 # segredos e dados pessoais
 .env
-.env*.local
+.env.*
 *.csv
 
 # build e dependências

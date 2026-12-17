@@ -46,4 +46,22 @@ SUPABASE_URL=https://<projeto>.supabase.co   # sem ela, os scripts usam o DEV
 | `npm run criar-admin -- <email>` | Cria um admin do `/admin` (ou gera senha nova). A senha aparece uma vez no terminal. |
 | `npm run criar-teste` | Só no DEV: cria ou reinicia o motorista de teste. |
 
+Para rodar na **produção**, use o mesmo comando com `:prod` (`npm run cadastrar:prod -- ...`, `redefinir-senha:prod`, `criar-admin:prod`). Ele lê o `.env.prod`:
+
+```
+SUPABASE_URL=https://tjxixmarxbjxtkyatgpi.supabase.co
+SUPABASE_SERVICE_ROLE_KEY=<service_role do Dash-Showfair>
+```
+
 Os CSVs saem do editor SQL do ConsoleAI e têm CPF: não ficam no repositório.
+
+## Deploy (Vercel)
+
+Um projeto, ligado a este repositório:
+
+| Ambiente Vercel | Branch | `NEXT_PUBLIC_SUPABASE_URL` | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` |
+| --- | --- | --- | --- |
+| Production | `main` | `https://tjxixmarxbjxtkyatgpi.supabase.co` | `sb_publishable_wk-USNDWE-pFPhmEUA-bDw_Q1x5Mkj_` |
+| Preview (DEV) | `develop` | `https://pfyeahuswicxtouexrvv.supabase.co` | `sb_publishable_idAEFS599RtK1of8XbOyrQ_pNOL7JmC` |
+
+A chave `service_role` nunca vai para a Vercel.
