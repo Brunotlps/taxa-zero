@@ -1,4 +1,4 @@
-# Taxa Zero · Showfair
+# Taxa Zero · Showfair 
 
 Site da campanha Taxa Zero (21/12/2026 a 31/01/2027): o motorista parceiro de Ji-Paraná entra com o CPF e acompanha as corridas da semana, o nível (Ouro com 10 corridas, Diamante com 15) e quanto já garantiu. O `/admin` simula a tela de qualquer motorista.
 
@@ -65,3 +65,5 @@ Um projeto, ligado a este repositório:
 | Preview (DEV) | `develop` | `https://pfyeahuswicxtouexrvv.supabase.co` | `sb_publishable_idAEFS599RtK1of8XbOyrQ_pNOL7JmC` |
 
 A chave `service_role` nunca vai para a Vercel.
+
+*-*
