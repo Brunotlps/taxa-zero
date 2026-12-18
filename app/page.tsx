@@ -65,7 +65,7 @@ export default function Pagina() {
   };
 
   return (
-    <div className="app">
+    <div className="app site">
       {/* A tela de entrada já vem pronta no HTML do servidor: pessoa e robô (Meta) veem o mesmo conteúdo.
           Enquanto confere se já há sessão, ela fica na tela; quem já entrou vai direto para o painel. */}
       {(estado.tela === 'carregando' || estado.tela === 'login') && <Login aviso={estado.tela === 'login' ? estado.aviso : undefined} />}

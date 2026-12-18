@@ -98,7 +98,7 @@ export function Painel({ dados, buscarCorridas, aoSair, avisos = false }: Props)
     return <Termo modo="ler" regras={r} aceiteEm={dados.aceite_em} nome={dados.nome} aoSair={aoSair} aoVoltar={() => setLendoTermo(false)} />;
 
   return (
-    <section className="tela">
+    <section className="tela painel">
       <Barra nome={dados.nome} aoSair={aoSair} />
       {aviso && (
         <div className="aviso" role="status">
@@ -109,7 +109,7 @@ export function Painel({ dados, buscarCorridas, aoSair, avisos = false }: Props)
           </span>
         </div>
       )}
-      <main className="rolagem" id="conteudo">
+      <main className="rolagem" id="conteudo" data-aba={aba}>
         {aba === 'semana' && (
           <VistaSemana
             key={semana}
