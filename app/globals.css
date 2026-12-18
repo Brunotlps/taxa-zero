@@ -1144,7 +1144,8 @@ button.semana:hover {
 }
 
 /* Carrinho e desenho do bloco roxo: só existem no computador */
-.carro-mov {
+.carro-mov,
+.heroi-deco {
   display: none;
 }
 
@@ -1308,45 +1309,20 @@ button.semana:hover {
     padding: 12px 0;
   }
 
-  /* Semana: bloco roxo em faixa horizontal no topo; embaixo, prêmio à esquerda e corridas à direita */
-  .site [data-aba='semana'] > .heroi {
+  /* Semana: bloco roxo fixo à esquerda, prêmio e corridas rolando à direita */
+  .site .rolagem[data-aba='semana'] {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-areas:
-      'voltar voltar'
-      'linha linha'
-      'contagem fala'
-      'trilha apoio'
-      'trilha prazo';
+    grid-template-columns: minmax(460px, 1fr) minmax(0, 1.15fr);
     align-items: start;
-    gap: var(--e4) clamp(32px, 5vw, 96px);
-    padding: var(--e6) var(--lado) 40px;
   }
-  .site [data-aba='semana'] > .heroi > .voltar {
-    grid-area: voltar;
-    justify-self: start;
-  }
-  .site [data-aba='semana'] > .heroi > .heroi-linha {
-    grid-area: linha;
-  }
-  .site [data-aba='semana'] > .heroi > .contagem {
-    grid-area: contagem;
-    align-self: end;
-  }
-  .site [data-aba='semana'] > .heroi > .trilha {
-    grid-area: trilha;
-    margin-top: var(--e2);
-  }
-  .site [data-aba='semana'] > .heroi > .fala {
-    grid-area: fala;
-    align-self: end;
-  }
-  .site [data-aba='semana'] > .heroi > .apoio {
-    grid-area: apoio;
-  }
-  .site [data-aba='semana'] > .heroi > .prazo {
-    grid-area: prazo;
-    justify-self: start;
+  .site [data-aba='semana'] > .heroi {
+    position: sticky;
+    top: 0;
+    min-height: calc(100dvh - 64px);
+    justify-content: flex-start;
+    overflow: hidden;
+    gap: var(--e5);
+    padding: var(--e6) max(var(--lado), calc((100% - 600px) / 2));
   }
   .site .heroi .contagem strong {
     font-size: 144px;
@@ -1402,7 +1378,37 @@ button.semana:hover {
     stroke-width: 1.75;
   }
 
-  /* carrinho em movimento (barra do topo): balanço leve e rastro de vento atrás */
+  /* carrinho andando na parte livre do bloco roxo */
+  .site .heroi > :not(.heroi-deco) {
+    position: relative;
+    z-index: 1;
+  }
+  .site .heroi-deco {
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 260px;
+    pointer-events: none;
+  }
+  .site .estrada {
+    position: absolute;
+    left: max(var(--lado), calc((100% - 600px) / 2));
+    right: 0;
+    bottom: 48px;
+    height: 4px;
+    background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.35) 0 28px, transparent 28px 56px);
+    animation: estrada 0.6s linear infinite;
+  }
+  .site .estrada .carro-mov {
+    position: absolute;
+    left: 72px;
+    bottom: 8px;
+    width: clamp(150px, 11vw, 220px);
+  }
+
+  /* carrinho em movimento: balanço leve e rastro de vento atrás */
   .site .carro-mov {
     display: inline-block;
     position: relative;
@@ -1413,12 +1419,7 @@ button.semana:hover {
     height: auto;
     animation: balanco 0.45s ease-in-out infinite alternate;
     /* o carro é roxo como o fundo: contorno branco para ele aparecer */
-    filter: drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff);
-  }
-  .site .barra-carro {
-    width: 76px;
-    margin-left: 64px;
-    margin-right: auto;
+    filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff);
   }
   .site .carro-mov .rastro {
     position: absolute;
@@ -1434,8 +1435,8 @@ button.semana:hover {
   }
   .site .carro-mov .rastro i {
     display: block;
-    height: 2px;
-    border-radius: 1px;
+    height: 4px;
+    border-radius: 2px;
     background: rgba(255, 255, 255, 0.75);
     animation: vento 0.9s linear infinite;
   }
@@ -1455,14 +1456,12 @@ button.semana:hover {
     font-size: 15px;
   }
   .site [data-aba='semana'] > .corpo {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
-    align-items: start;
     gap: var(--e5);
     padding: var(--e6) var(--lado);
   }
-  .site [data-aba='semana'] > .corpo > .nota {
-    grid-column: 1 / -1;
+  .site [data-aba='semana'] > .corpo > * {
+    width: 100%;
+    max-width: 760px;
   }
 
   /* Campanha: total fixo à esquerda, semanas em grade à direita */
@@ -1541,6 +1540,11 @@ button.semana:hover {
   }
 }
 
+@keyframes estrada {
+  to {
+    background-position-x: -56px;
+  }
+}
 @keyframes balanco {
   to {
     transform: translateY(-2px);
@@ -1560,6 +1564,7 @@ button.semana:hover {
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .estrada,
   .carro-mov img,
   .carro-mov .rastro i {
     animation: none !important;
@@ -1570,8 +1575,14 @@ button.semana:hover {
   .site .painel {
     grid-template-columns: 200px minmax(0, 1fr);
   }
-  .site [data-aba='semana'] > .corpo {
+  .site .rolagem[data-aba='semana'] {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .site [data-aba='semana'] > .heroi {
+    padding-inline: var(--e6);
+  }
+  .site [data-aba='semana'] > .corpo {
+    padding-inline: var(--e5);
   }
   .site .heroi .contagem strong {
     font-size: 112px;
@@ -1580,6 +1591,9 @@ button.semana:hover {
   .site .heroi .fala {
     font-size: 32px;
     line-height: 38px;
+  }
+  .site .estrada {
+    left: var(--e6);
   }
   .site [data-aba='campanha'] > .corpo {
     grid-template-columns: minmax(0, 1fr);
@@ -1590,5 +1604,11 @@ button.semana:hover {
   .site [data-aba='campanha'] .semanas,
   .site [data-aba='campanha'] > .corpo > .nota {
     grid-column: 1;
+  }
+}
+/* computador com tela baixa: sem espaço livre no bloco roxo, o desenho sai */
+@media (min-width: 1024px) and (max-height: 799px) {
+  .site .heroi-deco {
+    display: none;
   }
 }

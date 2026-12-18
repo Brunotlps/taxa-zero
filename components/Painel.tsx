@@ -29,6 +29,7 @@ import {
 import { Barra } from '@/components/Barra';
 import { Termo } from '@/components/Termo';
 import {
+  CarroEmMovimento,
   ChipNivel,
   ComDestaque,
   IconeAbaCampanha,
@@ -245,6 +246,12 @@ function VistaSemana(props: {
             {prazoDaSemana(s.fim, agoraPara(dados.hoje))}
           </p>
         )}
+        {/* Só no computador (escondido no celular): o carrinho da Showfair andando na parte livre */}
+        <div className="heroi-deco" aria-hidden="true">
+          <div className="estrada">
+            <CarroEmMovimento />
+          </div>
+        </div>
       </section>
       <div className="corpo">
         <CardPremio s={s} r={r} vivo={vivo} />
