@@ -246,10 +246,8 @@ function VistaSemana(props: {
             {prazoDaSemana(s.fim, agoraPara(dados.hoje))}
           </p>
         )}
-        {/* Desenho do computador (escondido no celular): o traço da marca e o carrinho andando */}
+        {/* Só no computador (escondido no celular): o carrinho da Showfair andando na parte livre */}
         <div className="heroi-deco" aria-hidden="true">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="heroi-motivo" src="/motivo-login.svg" alt="" />
           <div className="estrada">
             <CarroEmMovimento />
           </div>

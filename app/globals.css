@@ -1378,7 +1378,7 @@ button.semana:hover {
     stroke-width: 1.75;
   }
 
-  /* W da marca e carrinho andando na parte livre do bloco roxo */
+  /* carrinho andando na parte livre do bloco roxo */
   .site .heroi > :not(.heroi-deco) {
     position: relative;
     z-index: 1;
@@ -1391,14 +1391,6 @@ button.semana:hover {
     bottom: 0;
     height: 260px;
     pointer-events: none;
-  }
-  .site .heroi-motivo {
-    position: absolute;
-    right: -12%;
-    bottom: -150px;
-    width: clamp(320px, 28vw, 480px);
-    height: auto;
-    opacity: 0.9;
   }
   .site .estrada {
     position: absolute;
@@ -1428,9 +1420,6 @@ button.semana:hover {
     animation: balanco 0.45s ease-in-out infinite alternate;
     /* o carro é roxo como o fundo: contorno branco para ele aparecer */
     filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff);
-  }
-  .site .barra-carro img {
-    filter: drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff);
   }
   .site .carro-mov .rastro {
     position: absolute;
@@ -1462,14 +1451,7 @@ button.semana:hover {
     width: 55%;
     animation-delay: 0.6s;
   }
-  .site .barra-carro {
-    width: 64px;
-    margin-left: 56px;
-    margin-right: auto;
-  }
-  .site .barra-carro .rastro i {
-    height: 2px;
-  }
+
   .site .heroi .heroi-semana {
     font-size: 15px;
   }
@@ -1612,9 +1594,6 @@ button.semana:hover {
   }
   .site .estrada {
     left: var(--e6);
-  }
-  .site .heroi-motivo {
-    display: none;
   }
   .site [data-aba='campanha'] > .corpo {
     grid-template-columns: minmax(0, 1fr);
