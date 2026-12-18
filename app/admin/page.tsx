@@ -167,7 +167,7 @@ function Simulador({ email, motoristas: inicial }: { email: string; motoristas: 
         </p>
       </section>
 
-      {escolhido?.tem_login && !escolhido.teste && (
+      {escolhido?.tem_login && (
         <ResetarSenha
           key={escolhido.provider_id}
           motorista={escolhido}

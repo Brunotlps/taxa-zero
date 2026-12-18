@@ -102,3 +102,19 @@ export function ChipNivel({ nivel }: { nivel: Nivel }) {
 export function ComDestaque({ partes }: { partes: string[] }) {
   return <>{partes.map((p, i) => (i % 2 ? <b key={i}>{p}</b> : p))}</>;
 }
+
+// Carrinho da Showfair (branco, para fundo roxo) andando: rastro de velocidade atrás e um leve balanço.
+// Só aparece no computador; no celular fica escondido pelo CSS.
+export function CarroEmMovimento({ className = '' }: { className?: string }) {
+  return (
+    <span className={`carro-mov ${className}`} aria-hidden="true">
+      <span className="rastro">
+        <i />
+        <i />
+        <i />
+      </span>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/carro-showfair-branco.png" alt="" width={408} height={167} />
+    </span>
+  );
+}

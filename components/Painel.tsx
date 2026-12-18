@@ -29,6 +29,7 @@ import {
 import { Barra } from '@/components/Barra';
 import { Termo } from '@/components/Termo';
 import {
+  CarroEmMovimento,
   ChipNivel,
   ComDestaque,
   IconeAbaCampanha,
@@ -245,6 +246,14 @@ function VistaSemana(props: {
             {prazoDaSemana(s.fim, agoraPara(dados.hoje))}
           </p>
         )}
+        {/* Desenho do computador (escondido no celular): o W da marca e o carrinho andando */}
+        <div className="heroi-deco" aria-hidden="true">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="heroi-w" src="/w-showfair.svg" alt="" />
+          <div className="estrada">
+            <CarroEmMovimento />
+          </div>
+        </div>
       </section>
       <div className="corpo">
         <CardPremio s={s} r={r} vivo={vivo} />
