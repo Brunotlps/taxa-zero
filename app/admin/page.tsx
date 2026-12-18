@@ -173,7 +173,6 @@ function Simulador({ email, motoristas: inicial }: { email: string; motoristas: 
   const sb = useMemo(() => supabaseAdmin(), []);
   const [motoristas, setMotoristas] = useState(inicial);
   const [providerId, setProviderId] = useState<string>('');
-  const [data, setData] = useState('');
   const [dados, setDados] = useState<Dados | null>(null);
   const [erro, setErro] = useState<string | null>(null);
   const [carregando, setCarregando] = useState(false);
@@ -188,7 +187,7 @@ function Simulador({ email, motoristas: inicial }: { email: string; motoristas: 
     let cancelado = false;
     setCarregando(true);
     setErro(null);
-    sb.rpc('taxa_zero_admin_ver', { p_provider_id: Number(providerId), p_hoje: data || null }).then(({ data: r, error }) => {
+    sb.rpc('taxa_zero_admin_ver', { p_provider_id: Number(providerId), p_hoje: null }).then(({ data: r, error }) => {
       if (cancelado) return;
       setCarregando(false);
       if (error) {
@@ -199,7 +198,7 @@ function Simulador({ email, motoristas: inicial }: { email: string; motoristas: 
     return () => {
       cancelado = true;
     };
-  }, [sb, providerId, data]);
+  }, [sb, providerId]);
 
   const buscarCorridas = useCallback(
     async (semana: string) => {
@@ -228,14 +227,7 @@ function Simulador({ email, motoristas: inicial }: { email: string; motoristas: 
             ))}
           </select>
         </label>
-        <label>
-          Ver como se hoje fosse (opcional)
-          <input type="date" value={data} onChange={(e) => setData(e.target.value)} />
-        </label>
-        <p className="legenda">
-          Sem data, usa o dia de hoje em Ji-Paraná{escolhido?.teste ? ' (o motorista de teste usa 30/12/2026)' : ''}. A data só muda qual é a
-          semana atual; as corridas são sempre as reais.
-        </p>
+        {escolhido?.teste && <p className="legenda">O motorista de teste mostra a tela como se hoje fosse 30/12/2026.</p>}
       </section>
 
       {escolhido?.tem_login && (
@@ -263,7 +255,7 @@ function Simulador({ email, motoristas: inicial }: { email: string; motoristas: 
           </div>
           <div className="celular">
             <div className="app">
-              <Painel key={providerId + (data || '')} dados={dados} buscarCorridas={buscarCorridas} />
+              <Painel key={providerId} dados={dados} buscarCorridas={buscarCorridas} />
             </div>
           </div>
         </div>
