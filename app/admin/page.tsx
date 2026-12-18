@@ -11,6 +11,7 @@ type Motorista = { provider_id: number; nome: string; tem_login: boolean; trocou
 type Estado =
   | { tela: 'carregando' }
   | { tela: 'login'; aviso?: string }
+  | { tela: 'trocar'; email: string }
   | { tela: 'admin'; email: string; motoristas: Motorista[] };
 
 export default function Admin() {
@@ -26,6 +27,8 @@ export default function Admin() {
         // Só avisa quando a pessoa acabou de tentar entrar; uma sessão antiga sem acesso some em silêncio
         return setEstado({ tela: 'login', aviso: tentouEntrar ? 'Este login não tem acesso de admin da Taxa Zero.' : undefined });
       }
+      const { data: pendente } = await sb.rpc('taxa_zero_admin_trocar_senha_pendente');
+      if (pendente) return setEstado({ tela: 'trocar', email: sessao.user.email ?? '' });
       const { data, error } = await sb.rpc('taxa_zero_admin_motoristas');
       if (error) return setEstado({ tela: 'login', aviso: 'Não conseguimos carregar a lista de motoristas.' });
       setEstado({ tela: 'admin', email: sessao.user.email ?? '', motoristas: data as Motorista[] });
@@ -48,7 +51,7 @@ export default function Admin() {
         <div className="admin-marca">
           showfair <span>· Taxa Zero · Admin</span>
         </div>
-        {estado.tela === 'admin' && (
+        {(estado.tela === 'admin' || estado.tela === 'trocar') && (
           <button className="link" onClick={() => sb.auth.signOut()}>
             Sair
           </button>
@@ -56,6 +59,12 @@ export default function Admin() {
       </header>
       {estado.tela === 'carregando' && <p className="secundario centro">Carregando…</p>}
       {estado.tela === 'login' && <LoginAdmin aviso={estado.aviso} />}
+      {estado.tela === 'trocar' && (
+        <TrocarSenhaAdmin
+          email={estado.email}
+          aoConcluir={() => sb.auth.getSession().then(({ data }) => carregar(data.session))}
+        />
+      )}
       {estado.tela === 'admin' && <Simulador email={estado.email} motoristas={estado.motoristas} />}
     </main>
   );
@@ -94,6 +103,68 @@ function LoginAdmin({ aviso }: { aviso?: string }) {
           {enviando ? 'Entrando…' : 'Entrar'}
         </button>
       </form>
+      <p className="legenda">O login é o mesmo do Dash-Showfair: se você já usa o painel, entre com o mesmo e-mail e a mesma senha.</p>
+    </section>
+  );
+}
+
+function TrocarSenhaAdmin({ email, aoConcluir }: { email: string; aoConcluir: () => void }) {
+  const sb = useMemo(() => supabaseAdmin(), []);
+  const [senha, setSenha] = useState('');
+  const [confirmacao, setConfirmacao] = useState('');
+  const [erro, setErro] = useState<string | null>(null);
+  const [enviando, setEnviando] = useState(false);
+
+  async function salvar(e: React.FormEvent) {
+    e.preventDefault();
+    if (senha.length < 8) return setErro('A senha precisa ter pelo menos 8 caracteres.');
+    if (senha !== confirmacao) return setErro('As duas senhas não são iguais.');
+    setErro(null);
+    setEnviando(true);
+    const { error } = await sb.auth.updateUser({ password: senha });
+    if (error) {
+      setEnviando(false);
+      return setErro(
+        error.message.toLowerCase().includes('different')
+          ? 'A nova senha precisa ser diferente da atual.'
+          : 'Não conseguimos salvar a senha. Tente de novo.',
+      );
+    }
+    const { error: erroMarca } = await sb.rpc('taxa_zero_admin_senha_trocada');
+    setEnviando(false);
+    if (erroMarca) return setErro('Sua senha foi trocada, mas houve um erro ao liberar o acesso. Saia e entre de novo.');
+    aoConcluir();
+  }
+
+  return (
+    <section className="card">
+      <h2>Crie a sua senha</h2>
+      <p className="secundario">
+        Você entrou como {email} com a senha que recebeu. Antes de continuar, troque por uma senha só sua.
+      </p>
+      <p className="aviso-admin">
+        Atenção: esta senha também vale para o Dash-Showfair. O login é o mesmo nos dois, então a partir de agora você entra no
+        painel com a senha nova.
+      </p>
+      <form onSubmit={salvar} noValidate>
+        <label>
+          Nova senha
+          <input type="password" autoComplete="new-password" value={senha} onChange={(e) => setSenha(e.target.value)} />
+        </label>
+        <label>
+          Repita a nova senha
+          <input type="password" autoComplete="new-password" value={confirmacao} onChange={(e) => setConfirmacao(e.target.value)} />
+        </label>
+        <p className="legenda">Pelo menos 8 caracteres.</p>
+        {erro && (
+          <p className="erro" role="alert">
+            {erro}
+          </p>
+        )}
+        <button className="botao" disabled={enviando}>
+          {enviando ? 'Salvando…' : 'Salvar senha e continuar'}
+        </button>
+      </form>
     </section>
   );
 }
@@ -102,7 +173,6 @@ function Simulador({ email, motoristas: inicial }: { email: string; motoristas: 
   const sb = useMemo(() => supabaseAdmin(), []);
   const [motoristas, setMotoristas] = useState(inicial);
   const [providerId, setProviderId] = useState<string>('');
-  const [data, setData] = useState('');
   const [dados, setDados] = useState<Dados | null>(null);
   const [erro, setErro] = useState<string | null>(null);
   const [carregando, setCarregando] = useState(false);
@@ -117,7 +187,7 @@ function Simulador({ email, motoristas: inicial }: { email: string; motoristas: 
     let cancelado = false;
     setCarregando(true);
     setErro(null);
-    sb.rpc('taxa_zero_admin_ver', { p_provider_id: Number(providerId), p_hoje: data || null }).then(({ data: r, error }) => {
+    sb.rpc('taxa_zero_admin_ver', { p_provider_id: Number(providerId), p_hoje: null }).then(({ data: r, error }) => {
       if (cancelado) return;
       setCarregando(false);
       if (error) {
@@ -128,7 +198,7 @@ function Simulador({ email, motoristas: inicial }: { email: string; motoristas: 
     return () => {
       cancelado = true;
     };
-  }, [sb, providerId, data]);
+  }, [sb, providerId]);
 
   const buscarCorridas = useCallback(
     async (semana: string) => {
@@ -157,14 +227,7 @@ function Simulador({ email, motoristas: inicial }: { email: string; motoristas: 
             ))}
           </select>
         </label>
-        <label>
-          Ver como se hoje fosse (opcional)
-          <input type="date" value={data} onChange={(e) => setData(e.target.value)} />
-        </label>
-        <p className="legenda">
-          Sem data, usa o dia de hoje em Ji-Paraná{escolhido?.teste ? ' (o motorista de teste usa 30/12/2026)' : ''}. A data só muda qual é a
-          semana atual; as corridas são sempre as reais.
-        </p>
+        {escolhido?.teste && <p className="legenda">O motorista de teste mostra a tela como se hoje fosse 30/12/2026.</p>}
       </section>
 
       {escolhido?.tem_login && (
@@ -192,7 +255,7 @@ function Simulador({ email, motoristas: inicial }: { email: string; motoristas: 
           </div>
           <div className="celular">
             <div className="app">
-              <Painel key={providerId + (data || '')} dados={dados} buscarCorridas={buscarCorridas} />
+              <Painel key={providerId} dados={dados} buscarCorridas={buscarCorridas} />
             </div>
           </div>
         </div>

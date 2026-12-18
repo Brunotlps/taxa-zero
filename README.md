@@ -39,7 +39,7 @@ SUPABASE_SERVICE_ROLE_KEY=<service_role do Dash-Showfair>
 | --- | --- |
 | `npm run cadastrar -- <csv> [<csv>]` | Mostra quem seria cadastrado (aprovado + corrida como parceiro ou cadastro nos últimos 21 dias). Com `--aplicar` no fim, cria os logins. Pode rodar toda semana: quem já tem login não é tocado. |
 | `npm run redefinir-senha -- <provider_id>` | "Esqueci a senha": volta a senha para o CPF e obriga a troca no próximo acesso. O mesmo dá para fazer no `/admin`. |
-| `npm run criar-admin -- <email>` | Cria um admin do `/admin` (ou gera senha nova). A senha aparece uma vez no terminal. |
+| `npm run criar-admin -- <email>` | Dá acesso ao `/admin`. E-mail novo: cria o login com senha gerada (aparece uma vez no terminal) e o `/admin` pede para trocar no primeiro acesso. E-mail que já tem login (ex.: do Dash-Showfair): só dá o acesso, sem trocar a senha. Com `--nova-senha` gera senha nova para quem esqueceu. O login e a senha são os mesmos do Dash-Showfair. |
 | `npm run criar-teste` | Cria ou volta ao início o motorista de teste (CPF 111.444.777-35, "hoje" em 30/12/2026): semana de 21/12 fechada no Diamante, semana de 28/12 em andamento, e corridas de turno pago nas duas, que não devem aparecer. |
 
 Os comandos com `:prod` (`cadastrar:prod` etc.) continuam valendo e fazem o mesmo. Os scripts param se a chave não for do mesmo projeto da URL.
