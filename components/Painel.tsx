@@ -418,9 +418,6 @@ function CardCorridas({ s, r, buscarCorridas }: { s: Semana; r: Regras; buscarCo
           {todas ? 'Mostrar só as últimas 5' : `Ver as ${corridas.length} corridas`}
         </button>
       )}
-      {corridas?.some((c) => !c.conta) && (
-        <p className="nota">Corridas de turno pago (carro da frota ou diária) aparecem na lista, mas não contam para a campanha.</p>
-      )}
     </section>
   );
 }
