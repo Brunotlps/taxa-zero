@@ -1155,6 +1155,7 @@ button.semana:hover {
 @media (min-width: 1024px) {
   .app.site {
     --lado: clamp(32px, 4vw, 72px);
+    --roxo-claro: #8b5cc7; /* barra do topo; o bloco da semana desce dele até o roxo da marca */
     max-width: none;
     box-shadow: none;
   }
@@ -1216,6 +1217,7 @@ button.semana:hover {
   .site .barra {
     height: 64px;
     padding: 0 var(--lado);
+    background: var(--roxo-claro);
   }
   .site .barra .marca {
     width: 120px;
@@ -1323,6 +1325,9 @@ button.semana:hover {
     overflow: hidden;
     gap: var(--e5);
     padding: var(--e6) max(var(--lado), calc((100% - 600px) / 2));
+  }
+  .site [data-aba='semana'] > .heroi:not(.fechada) {
+    background: linear-gradient(180deg, var(--roxo-claro) 0%, var(--roxo) 100%);
   }
   .site .heroi .contagem strong {
     font-size: 144px;
