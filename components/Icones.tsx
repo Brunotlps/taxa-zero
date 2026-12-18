@@ -103,7 +103,7 @@ export function ComDestaque({ partes }: { partes: string[] }) {
   return <>{partes.map((p, i) => (i % 2 ? <b key={i}>{p}</b> : p))}</>;
 }
 
-// Carrinho da Showfair (branco, para fundo roxo) andando: rastro de velocidade atrás e um leve balanço.
+// Carrinho da Showfair andando: rastro de velocidade atrás e um leve balanço.
 // Só aparece no computador; no celular fica escondido pelo CSS.
 export function CarroEmMovimento({ className = '' }: { className?: string }) {
   return (
@@ -114,7 +114,7 @@ export function CarroEmMovimento({ className = '' }: { className?: string }) {
         <i />
       </span>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/carro-showfair-branco.png" alt="" width={408} height={167} />
+      <img src="/carro-showfair.png" alt="" width={880} height={360} />
     </span>
   );
 }
