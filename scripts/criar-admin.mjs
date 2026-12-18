@@ -70,6 +70,6 @@ if (senhaGerada) {
   console.log(`Entre em /admin com ${email} e a senha: ${senha}`);
   console.log('No primeiro acesso, o /admin pede para trocar essa senha.');
 } else {
-  console.log(`${email} já é admin: entra em /admin com a senha que já usa no Dash-Showfair.`);
+  console.log(`${email} agora é admin: entra em /admin com a senha que já usa no Dash-Showfair.`);
   console.log('Se ele esqueceu a senha, rode de novo com --nova-senha.');
 }
