@@ -29,6 +29,7 @@ import {
 import { Barra } from '@/components/Barra';
 import { Termo } from '@/components/Termo';
 import {
+  CarroEmMovimento,
   ChipNivel,
   ComDestaque,
   IconeAbaCampanha,
@@ -98,7 +99,7 @@ export function Painel({ dados, buscarCorridas, aoSair, avisos = false }: Props)
     return <Termo modo="ler" regras={r} aceiteEm={dados.aceite_em} nome={dados.nome} aoSair={aoSair} aoVoltar={() => setLendoTermo(false)} />;
 
   return (
-    <section className="tela">
+    <section className="tela painel">
       <Barra nome={dados.nome} aoSair={aoSair} />
       {aviso && (
         <div className="aviso" role="status">
@@ -109,7 +110,7 @@ export function Painel({ dados, buscarCorridas, aoSair, avisos = false }: Props)
           </span>
         </div>
       )}
-      <main className="rolagem" id="conteudo">
+      <main className="rolagem" id="conteudo" data-aba={aba}>
         {aba === 'semana' && (
           <VistaSemana
             key={semana}
@@ -245,6 +246,12 @@ function VistaSemana(props: {
             {prazoDaSemana(s.fim, agoraPara(dados.hoje))}
           </p>
         )}
+        {/* Só no computador (escondido no celular): o carrinho da Showfair andando na parte livre */}
+        <div className="heroi-deco" aria-hidden="true">
+          <div className="estrada">
+            <CarroEmMovimento />
+          </div>
+        </div>
       </section>
       <div className="corpo">
         <CardPremio s={s} r={r} vivo={vivo} />
@@ -417,9 +424,6 @@ function CardCorridas({ s, r, buscarCorridas }: { s: Semana; r: Regras; buscarCo
         <button type="button" className="btn-linha" onClick={() => setTodas(!todas)}>
           {todas ? 'Mostrar só as últimas 5' : `Ver as ${corridas.length} corridas`}
         </button>
-      )}
-      {corridas?.some((c) => !c.conta) && (
-        <p className="nota">Corridas de turno pago (carro da frota ou diária) aparecem na lista, mas não contam para a campanha.</p>
       )}
     </section>
   );

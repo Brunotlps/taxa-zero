@@ -1,5 +1,5 @@
 -- Campanha Taxa Zero (MVP): cadastro de motoristas, apuração semanal e funções do site
--- Aplicada no dashshowfair-dev (pfyeahuswicxtouexrvv) em 17/12/2026. Ainda não aplicada no Dash-Showfair (produção).
+-- Aplicada no Dash-Showfair (produção).
 create schema taxa_zero;
 revoke all on schema taxa_zero from public, anon, authenticated;
 grant usage on schema taxa_zero to authenticated;

@@ -2,16 +2,17 @@
 // CPF 111.444.777-35 (CPF de teste, válido só no formato), senha inicial = CPF, "hoje" simulado em 30/12/2026.
 // As corridas dele ficam em taxa_zero.corridas_teste (provider_id -1) e nunca tocam os dados reais.
 //
-// Uso: node --env-file=.env scripts/criar-teste.mjs
+// Uso: node --env-file=.env.prod scripts/criar-teste.mjs
 
 import { conferirChave } from './conferir-chave.mjs';
-const URL_PADRAO = 'https://pfyeahuswicxtouexrvv.supabase.co'; // dashshowfair-dev
+const URL_PADRAO = 'https://tjxixmarxbjxtkyatgpi.supabase.co'; // Dash-Showfair (produção)
 const url = (process.env.SUPABASE_URL || URL_PADRAO).replace(/\/$/, '');
 const chave = process.env.SUPABASE_SERVICE_ROLE_KEY;
-if (!chave) { console.error('Falta SUPABASE_SERVICE_ROLE_KEY no .env.'); process.exit(1); }
+if (!chave) { console.error('Falta SUPABASE_SERVICE_ROLE_KEY no .env.prod.'); process.exit(1); }
 conferirChave(url, chave);
 
-// "hoje" em 30/12: a semana de 21/12 já fechou (16 corridas, Diamante) e a de 28/12 está em andamento (5 corridas)
+// "hoje" em 30/12: a semana de 21/12 já fechou (16 corridas, Diamante) e a de 28/12 está em andamento (5 corridas).
+// Cada semana tem também 3 corridas de turno pago (frota e diária), que não aparecem na lista nem contam.
 const TESTE = { provider_id: -1, nome: 'Motorista Teste', cpf: '11144477735', hoje: '2026-12-30' };
 const h = { apikey: chave, Authorization: `Bearer ${chave}`, 'Content-Type': 'application/json' };
 
@@ -47,6 +48,8 @@ if (existente) {
   console.log('Motorista de teste criado.');
 }
 await rpc('taxa_zero_admin_marcar_teste', { p_provider_id: TESTE.provider_id, p_hoje_simulado: TESTE.hoje });
+await rpc('taxa_zero_admin_semear_teste', {});
+console.log('Corridas simuladas recriadas e termo volta a pedir aceite.');
 
 console.log(`Projeto: ${url}`);
 console.log('Login: CPF 111.444.777-35 · senha 11144477735 (no primeiro acesso, pede uma senha nova)');

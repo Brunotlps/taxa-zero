@@ -4,19 +4,19 @@
 // (fora frota e diária) ou cadastro feito no app.
 //
 // Uso (na raiz do projeto):
-//   node --env-file=.env scripts/cadastrar-motoristas.mjs <csv> [<csv> ...]            -> só mostra o que faria
-//   node --env-file=.env scripts/cadastrar-motoristas.mjs <csv> [<csv> ...] --aplicar  -> cria os logins
+//   node --env-file=.env.prod scripts/cadastrar-motoristas.mjs <csv> [<csv> ...]            -> só mostra o que faria
+//   node --env-file=.env.prod scripts/cadastrar-motoristas.mjs <csv> [<csv> ...] --aplicar  -> cria os logins
 //
 // Os CSVs vêm do editor SQL do ConsoleAI e são juntados por provider_id. Juntos precisam ter:
 // provider_id, nome, cpf, status_id, cadastro_local_jipa.
 // Pode rodar de novo quando quiser: quem já tem login não é tocado.
 //
-// .env: SUPABASE_SERVICE_ROLE_KEY (obrigatória) e SUPABASE_URL (opcional; padrão = dashshowfair-dev).
+// .env.prod: SUPABASE_SERVICE_ROLE_KEY (obrigatória) e SUPABASE_URL (opcional; padrão = Dash-Showfair, produção).
 
 import { conferirChave } from './conferir-chave.mjs';
 import { readFileSync } from 'node:fs';
 
-const URL_PADRAO = 'https://pfyeahuswicxtouexrvv.supabase.co'; // dashshowfair-dev
+const URL_PADRAO = 'https://tjxixmarxbjxtkyatgpi.supabase.co'; // Dash-Showfair (produção)
 export const DOMINIO_LOGIN = 'motorista.taxazero.invalid'; // .invalid nunca recebe e-mail (RFC 2606)
 const STATUS_APROVADO = '15';
 
@@ -27,7 +27,7 @@ const arquivos = args.filter((a) => !a.startsWith('--'));
 
 const url = (process.env.SUPABASE_URL || URL_PADRAO).replace(/\/$/, '');
 const chave = process.env.SUPABASE_SERVICE_ROLE_KEY;
-if (!chave) sair('Falta SUPABASE_SERVICE_ROLE_KEY no .env (rode com node --env-file=.env ...).');
+if (!chave) sair('Falta SUPABASE_SERVICE_ROLE_KEY no .env.prod (rode com npm run cadastrar -- ...).');
 conferirChave(url, chave);
 if (!arquivos.length) sair('Passe pelo menos um CSV.');
 

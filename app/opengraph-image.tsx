@@ -47,7 +47,7 @@ export default async function Imagem() {
           >
             CAMPANHA TAXA ZERO
           </div>
-          <div style={{ display: 'flex', fontSize: 84, fontWeight: 700, lineHeight: 1.05, maxWidth: 900 }}>Fez 10 na semana, taxa zero.</div>
+          <div style={{ display: 'flex', fontSize: 80, fontWeight: 700, lineHeight: 1.05, maxWidth: 940 }}>Fez 10 corridas na semana, taxa zero.</div>
           <div style={{ display: 'flex', fontSize: 34, lineHeight: 1.3, maxWidth: 860 }}>
             Com 15 corridas, você ganha também R$ 2 por corrida. Motoristas parceiros de Ji-Paraná.
           </div>

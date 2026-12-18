@@ -33,7 +33,7 @@ export function Login({ aviso }: { aviso?: string }) {
       <div className="login-topo">
         <Marca />
         <span className="selo-campanha">Campanha Taxa Zero</span>
-        <h1>Fez 10 na semana, taxa zero.</h1>
+        <h1>Fez 10 corridas na semana, taxa zero.</h1>
         <p>Com 15 corridas, você ganha também R$ 2 por corrida. Entre para ver como está a sua semana.</p>
       </div>
       <form className="login-form" onSubmit={entrar} noValidate>

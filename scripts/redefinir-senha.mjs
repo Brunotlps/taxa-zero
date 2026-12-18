@@ -1,19 +1,19 @@
 // "Esqueci a senha": volta a senha do motorista para o CPF e obriga a troca no próximo acesso.
 //
 // Uso (na raiz do projeto):
-//   node --env-file=.env scripts/redefinir-senha.mjs <provider_id>
+//   node --env-file=.env.prod scripts/redefinir-senha.mjs <provider_id>
 //
-// .env: SUPABASE_SERVICE_ROLE_KEY (obrigatória) e SUPABASE_URL (opcional; padrão = dashshowfair-dev).
+// .env.prod: SUPABASE_SERVICE_ROLE_KEY (obrigatória) e SUPABASE_URL (opcional; padrão = Dash-Showfair, produção).
 
 import { conferirChave } from './conferir-chave.mjs';
-const URL_PADRAO = 'https://pfyeahuswicxtouexrvv.supabase.co'; // dashshowfair-dev
+const URL_PADRAO = 'https://tjxixmarxbjxtkyatgpi.supabase.co'; // Dash-Showfair (produção)
 const url = (process.env.SUPABASE_URL || URL_PADRAO).replace(/\/$/, '');
 const chave = process.env.SUPABASE_SERVICE_ROLE_KEY;
 const providerId = Number(process.argv[2]);
 
-if (!chave) { console.error('Falta SUPABASE_SERVICE_ROLE_KEY no .env.'); process.exit(1); }
+if (!chave) { console.error('Falta SUPABASE_SERVICE_ROLE_KEY no .env.prod.'); process.exit(1); }
 conferirChave(url, chave);
-if (!Number.isInteger(providerId)) { console.error('Passe o provider_id do motorista. Ex.: node --env-file=.env scripts/redefinir-senha.mjs 124'); process.exit(1); }
+if (!Number.isInteger(providerId)) { console.error('Passe o provider_id do motorista. Ex.: node --env-file=.env.prod scripts/redefinir-senha.mjs 124'); process.exit(1); }
 
 const h = { apikey: chave, Authorization: `Bearer ${chave}`, 'Content-Type': 'application/json' };
 

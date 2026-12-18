@@ -98,8 +98,9 @@ function LoginAdmin({ aviso }: { aviso?: string }) {
   );
 }
 
-function Simulador({ email, motoristas }: { email: string; motoristas: Motorista[] }) {
+function Simulador({ email, motoristas: inicial }: { email: string; motoristas: Motorista[] }) {
   const sb = useMemo(() => supabaseAdmin(), []);
+  const [motoristas, setMotoristas] = useState(inicial);
   const [providerId, setProviderId] = useState<string>('');
   const [data, setData] = useState('');
   const [dados, setDados] = useState<Dados | null>(null);
@@ -166,6 +167,15 @@ function Simulador({ email, motoristas }: { email: string; motoristas: Motorista
         </p>
       </section>
 
+      {escolhido?.tem_login && (
+        <ResetarSenha
+          key={escolhido.provider_id}
+          motorista={escolhido}
+          aoResetar={() =>
+            setMotoristas((l) => l.map((m) => (m.provider_id === escolhido.provider_id ? { ...m, trocou_senha: false } : m)))
+          }
+        />
+      )}
       {escolhido && !escolhido.trocou_senha && (
         <p className="aviso-admin">Este motorista ainda não trocou a senha inicial: ao entrar, ele verá antes a tela &quot;Crie sua senha&quot;.</p>
       )}
@@ -188,5 +198,36 @@ function Simulador({ email, motoristas }: { email: string; motoristas: Motorista
         </div>
       )}
     </>
+  );
+}
+
+function ResetarSenha({ motorista, aoResetar }: { motorista: Motorista; aoResetar: () => void }) {
+  const sb = useMemo(() => supabaseAdmin(), []);
+  const [estado, setEstado] = useState<'parado' | 'enviando' | 'feito' | 'erro'>('parado');
+
+  async function resetar() {
+    const ok = window.confirm(
+      `Voltar a senha de ${motorista.nome} para o CPF? Ele sai de todos os aparelhos e cria uma senha nova no próximo acesso.`,
+    );
+    if (!ok) return;
+    setEstado('enviando');
+    const { error } = await sb.rpc('taxa_zero_admin_resetar_senha', { p_provider_id: motorista.provider_id });
+    if (error) return setEstado('erro');
+    setEstado('feito');
+    aoResetar();
+  }
+
+  return (
+    <section className="card">
+      <h2>Esqueceu a senha?</h2>
+      <p className="secundario">
+        Volta a senha para o CPF do motorista (só os números). No próximo acesso ele entra com o CPF e cria uma senha nova.
+      </p>
+      {estado === 'feito' && <p className="aviso-admin">Pronto: a senha de {motorista.nome} agora é o CPF.</p>}
+      {estado === 'erro' && <p className="erro">Não conseguimos voltar a senha. Tente de novo.</p>}
+      <button type="button" className="botao" onClick={resetar} disabled={estado === 'enviando'}>
+        {estado === 'enviando' ? 'Voltando…' : 'Voltar a senha para o CPF'}
+      </button>
+    </section>
   );
 }
